@@ -100,6 +100,7 @@ img { max-width: 100%; height: auto; }
   font-size: var(--text-xs);
   line-height: 1.3;
 }
+.site-band__university { color: var(--on-band); font-weight: 700; font-size: var(--text-sm); letter-spacing: 0.01em; }
 .site-band__unit { font-weight: 500; }
 .site-band__short { color: var(--on-band); font-weight: 700; font-size: var(--text-sm); letter-spacing: 0.02em; }
 .site-band__committee { display: none; }
