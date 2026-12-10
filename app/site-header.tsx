@@ -1,13 +1,28 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { APP_NAME, APP_TAGLINE, OFFICIAL_SYSTEM } from '@/config/app';
+import { APP_NAME, APP_TAGLINE, OFFICIAL_SYSTEM, OPERATOR } from '@/config/app';
 
-// Encabezado común: isotipo del CEIM (quien opera la plataforma; ningún logo de
-// la Universidad), el nombre con lo que abrevia y el aviso de que no es un
-// sistema oficial (D17, Q9). Una sola vez por página.
+// Franja de colores institucionales (decorativa). La comparten encabezado y pie.
+export function BrandStripe() {
+  return <div className="brand-stripe" aria-hidden="true" />;
+}
+
+// Encabezado común: franja institucional, banda con quién opera la plataforma
+// (en texto: ningún logo de la Universidad), el
+// isotipo del CEIM con el nombre y el aviso de que no es un sistema oficial
+// (D17, Q9). Una sola vez por página.
 export function SiteHeader({ href = '/', children }: { href?: string; children?: ReactNode }) {
   return (
     <header className="site-header">
+      <BrandStripe />
+      <div className="site-band">
+        <p className="shell site-band__inner">
+          <span className="site-band__unit">
+            <strong className="site-band__short">{OPERATOR.short}</strong>
+            <span className="site-band__committee"> · {OPERATOR.committee}</span>
+          </span>
+        </p>
+      </div>
       <div className="shell site-header__inner">
         <div className="stack-sm">
           <Link href={href} className="brand">
