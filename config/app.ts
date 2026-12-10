@@ -18,6 +18,8 @@ export const APP_AUTHORS: { name: string; url?: string }[] = [
 // Quién opera la plataforma, como sale en la banda del encabezado y en el pie
 // (D17). Es texto, no un logo.
 export const OPERATOR = {
+  // Propuesta pendiente de Q9 (DECISIONS.md, 2026-12-09): nombrar a la Universidad.
+  university: 'Universidad del Norte',
   committee: 'Comité de Estudiantes de Ingeniería Mecánica',
   short: 'CEIM',
   city: 'Barranquilla',

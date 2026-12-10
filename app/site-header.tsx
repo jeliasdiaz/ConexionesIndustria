@@ -17,6 +17,7 @@ export function SiteHeader({ href = '/', children }: { href?: string; children?:
       <BrandStripe />
       <div className="site-band">
         <p className="shell site-band__inner">
+          <span className="site-band__university">{OPERATOR.university}</span>
           <span className="site-band__unit">
             <strong className="site-band__short">{OPERATOR.short}</strong>
             <span className="site-band__committee"> · {OPERATOR.committee}</span>
