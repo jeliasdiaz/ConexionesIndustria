@@ -46,6 +46,12 @@ describe('paleta', () => {
     }
   });
 
+  it('la banda institucional se lee (texto ≥ 4,5:1 y foco ≥ 3:1)', () => {
+    expect(contrast(ui.onBand, ui.band)).toBeGreaterThanOrEqual(7);
+    expect(contrast(ui.onBandMuted, ui.band)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(institutional.oakYellow.hex, ui.band)).toBeGreaterThanOrEqual(4.5);
+  });
+
   it('el amarillo institucional no sirve como texto sobre blanco', () => {
     expect(contrast(institutional.oakYellow.hex, '#FFFFFF')).toBeLessThan(3);
   });

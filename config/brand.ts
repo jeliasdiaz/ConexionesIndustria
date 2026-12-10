@@ -54,6 +54,12 @@ export const ceim = {
   crimson: '#A10102',
 } as const;
 
+// Franja institucional del encabezado y el pie (de izquierda a derecha): crema,
+// Amarillo Roble, dorado, el rojo del manual y el carmesí del CEIM. Es solo
+// decoración: ninguno de estos colores va como texto (ver DECISIONS.md,
+// 2026-12-09). Crema y dorado son los de las piezas de la Universidad.
+export const stripe = ['#E6D3A3', institutional.oakYellow.hex, '#B78B1E', institutional.red.hex, ceim.crimson] as const;
+
 // Tokens de UI (modo claro fijo, ver DECISIONS). Derivados de la paleta para
 // cumplir WCAG AA; no son colores institucionales. Reglas de uso:
 // - Texto normal: `ink` sobre `surface` o `canvas`.
@@ -86,4 +92,9 @@ export const ui = {
   warningSubtle: '#FDF3D7',
   danger: ceim.crimson,
   dangerSubtle: '#FCEDEC',
+  // Banda institucional del encabezado y del pie: texto `onBand` u
+  // `onBandMuted` encima; el foco ahí es `onBand`.
+  band: '#18181B',
+  onBand: '#FFFFFF',
+  onBandMuted: '#C9C6BF',
 } as const;
