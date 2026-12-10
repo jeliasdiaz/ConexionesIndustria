@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from 'next';
-import { Atkinson_Hyperlegible, Outfit } from 'next/font/google';
+import { Archivo, Atkinson_Hyperlegible } from 'next/font/google';
 import { headers } from 'next/headers';
 import type { ReactNode } from 'react';
 import { APP_NAME } from '@/config/app';
-import { ui } from '@/config/brand';
+import { stripe, ui } from '@/config/brand';
 import { SiteFooter } from './site-footer';
 import './globals.css';
 
@@ -18,14 +18,15 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, colo
 
 // next/font descarga las fuentes al compilar y las sirve desde este dominio:
 // la CSP (font-src 'self') no cambia. Atkinson Hyperlegible para leer en el
-// celular (formularios, texto legal); Outfit solo para títulos.
+// celular (formularios, texto legal: sus ceros llevan barra); Archivo, la letra
+// de las piezas de la Universidad, para títulos, marca, botones y etiquetas.
 const body = Atkinson_Hyperlegible({ subsets: ['latin'], weight: ['400', '700'], display: 'swap', variable: '--font-body' });
-const display = Outfit({ subsets: ['latin'], weight: ['600', '700'], display: 'swap', variable: '--font-display' });
+const display = Archivo({ subsets: ['latin'], axes: ['wdth'], display: 'swap', variable: '--font-display' });
 
 // Tokens de config/brand.ts como variables CSS (una sola fuente de verdad).
 const themeCss = `:root { ${Object.entries(ui)
   .map(([k, v]) => `--${k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}: ${v};`)
-  .join(' ')} }`;
+  .join(' ')} ${stripe.map((c, i) => `--stripe-${i + 1}: ${c};`).join(' ')} }`;
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   // S14: la CSP usa un nonce por request (proxy.ts), así que ninguna página
