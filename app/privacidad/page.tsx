@@ -1,4 +1,4 @@
-import { APP_NAME, OFFICIAL_SYSTEM } from '@/config/app';
+import { APP_AUTHORS, APP_NAME, OFFICIAL_SYSTEM } from '@/config/app';
 import { DATA_CONTROLLERS, DATA_PROCESSORS, DATA_SHARING, PRIVACY_CONTACT } from '@/config/privacy';
 import { PRIVACY_NOTICE_VERSION } from '@/lib/server/submissions';
 import { DOCUMENT_TTL_MINUTES, OTP_TTL_HOURS, ORPHAN_SIGNATURE_HOURS, UNFINISHED_TTL_HOURS } from '@/lib/shared/retention';
@@ -19,7 +19,22 @@ export default function Privacy() {
         </div>
         <ol className="card prose">
           <li>
-            <strong>Responsables del tratamiento:</strong> {DATA_CONTROLLERS.join(' y ')}, personas naturales que operan {APP_NAME}.
+            <strong>Responsables del tratamiento:</strong> {DATA_CONTROLLERS.map((name, i) => {
+              // Solo el nombre de Wilmar enlaza a su página; el de José queda como estaba.
+              const url = name.startsWith('Wilmar') ? APP_AUTHORS.find((a) => a.name === name)?.url : undefined;
+              return (
+                <span key={name}>
+                  {i > 0 && ' y '}
+                  {url ? (
+                    <a href={url} target="_blank" rel="noopener noreferrer">
+                      {name}
+                    </a>
+                  ) : (
+                    name
+                  )}
+                </span>
+              );
+            })}, personas naturales que operan {APP_NAME}.
             {!OFFICIAL_SYSTEM && ` ${APP_NAME} no es un sistema oficial de la Universidad del Norte.`} Contacto: {contact}.
           </li>
           <li>
