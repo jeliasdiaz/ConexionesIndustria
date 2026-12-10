@@ -207,7 +207,7 @@ button, .button {
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 /* Hover solo en controles activos: un botón deshabilitado no reacciona. */
 button:hover:not(:disabled), .button:hover { background: var(--primary-hover); color: var(--on-primary); box-shadow: var(--shadow-md); }
@@ -651,7 +651,10 @@ td.empty .icon { vertical-align: middle; margin-right: var(--space-2); }
 .row-between { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: space-between; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
 .visually-hidden, .action-bar .back-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.reveal { animation: reveal-up 0.45s var(--ease-out) both; }
+.reveal { animation: reveal-up 0.35s var(--ease-out) both; }
+/* Entrada de tarjetas y gesto al pulsar (solo transform y opacity). `backwards`: al terminar no retiene transform y deja actuar al hover. */
+.page .card, .dash-card, .stat { animation: reveal-up 0.3s var(--ease-out) backwards; }
+.dash-card:active { transform: scale(0.98); }
 
 @keyframes reveal-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes pulse { 50% { opacity: 0.45; } }

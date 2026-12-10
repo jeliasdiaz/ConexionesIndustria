@@ -12,7 +12,7 @@ export const OFFICIAL_SYSTEM = false;
 // Quienes desarrollaron la plataforma. Sale en el pie de todas las páginas.
 export const APP_AUTHORS: { name: string; url?: string }[] = [
   { name: 'José Elías Díaz Marín', url: 'https://jeliasdiaz.com' },
-  { name: 'Wilmar Andrés Fontalvo Vásquez' },
+  { name: 'Wilmar Andrés Fontalvo Vásquez', url: 'https://wilmarfontalvo.vercel.app' },
 ];
 
 // Quién opera la plataforma, como sale en la banda del encabezado y en el pie
