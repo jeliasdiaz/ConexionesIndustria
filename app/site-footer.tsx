@@ -21,7 +21,7 @@ export function SiteFooter() {
             {OPERATOR.committee} ({OPERATOR.short})
           </p>
           <p>
-            {APP_NAME} · {OPERATOR.city}
+            {APP_NAME} · {OPERATOR.university} · {OPERATOR.city}
           </p>
         </div>
         <p className="site-footer__credits">
